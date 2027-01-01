@@ -1,0 +1,1600 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0b1120">
+<title>Electricidad del Automotor</title>
+<style>
+:root{--bg:#0b1120;--card:#131c31;--in:#0f172a;--soft:#1e293b;--tx:#f1f5f9;--mu:#94a3b8;--bd:#26344d;--ac:#f59e0b;--ac-h:#d97706;--ac-s:rgba(245,158,11,.14);--ok:#10b981;--info:#38bdf8;--dg:#ef4444;--rad:12px}
+body.light{--bg:#f1f5f9;--card:#fff;--in:#f8fafc;--soft:#e2e8f0;--tx:#0f172a;--mu:#475569;--bd:#cbd5e1;--ac:#d97706;--ac-h:#b45309;--ac-s:rgba(217,119,6,.12);--info:#0284c7}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;background:var(--bg);color:var(--tx);font-size:14px;line-height:1.45;min-height:100vh;min-height:100dvh}
+button,input,select,textarea{font-family:inherit;font-size:inherit}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;background:var(--card);border-bottom:1px solid var(--bd);padding-top:calc(12px + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:8px;min-width:0}
+.brand .logo{width:32px;height:32px;flex-shrink:0}
+.brand h1{font-size:1rem;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{font-size:.72rem;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.backdrop{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:.2s;z-index:100}
+.backdrop.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;width:min(300px,86vw);height:100vh;height:100dvh;background:var(--card);border-left:1px solid var(--bd);transform:translateX(100%);transition:.24s;z-index:101;display:flex;flex-direction:column;padding:calc(14px + env(safe-area-inset-top,0px)) 14px calc(16px + env(safe-area-inset-bottom,0px));overflow-y:auto}
+.drawer.on{transform:none}
+.drawer h2{font-size:1rem;margin-bottom:10px}
+.gt{font-size:.68rem;text-transform:uppercase;letter-spacing:.08em;color:var(--mu);margin:10px 0 6px;font-weight:700}
+.di{width:100%;text-align:left;padding:10px 12px;margin-bottom:6px;border-radius:10px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:.86rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:8px}
+.di.on{background:var(--ac-s);border-color:var(--ac);color:var(--ac)}
+.di.dg{color:var(--dg);border-color:rgba(239,68,68,.35)}
+main{max-width:960px;margin:0 auto;padding:14px 12px calc(24px + env(safe-area-inset-bottom,0px))}
+.tp{display:none}.tp.on{display:block}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:var(--rad);padding:14px;margin-bottom:12px}
+.card h2{font-size:.98rem;margin-bottom:10px}
+.card h3{font-size:.86rem;margin:12px 0 6px;color:var(--ac)}
+.mu{color:var(--mu);font-size:.8rem;overflow-wrap:anywhere}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
+label.f{display:flex;flex-direction:column;gap:4px;font-size:.78rem;color:var(--mu);font-weight:600}
+input[type=text],input[type=number],input[type=password],select,textarea{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--in);color:var(--tx);font-size:.9rem;outline:none}
+textarea{min-height:74px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ac)}
+.btn{padding:10px 13px;border-radius:10px;border:none;background:var(--ac);color:#0b1120;font-weight:700;font-size:.86rem;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.btn:hover{background:var(--ac-h)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn-s{background:var(--soft);color:var(--tx);border:1px solid var(--bd)}
+.btn-i{background:var(--info);color:#0b1120}
+.btn-d{background:transparent;color:var(--dg);border:1px solid rgba(239,68,68,.4);padding:6px 9px;border-radius:8px;cursor:pointer;font-weight:700;font-size:.78rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
+.box{margin-top:10px;padding:12px;border-radius:12px;background:var(--in);border:1px solid var(--bd)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-top:8px}
+.kpi{background:var(--in);border:1px solid var(--bd);border-radius:12px;padding:10px}
+.kpi span{display:block;font-size:.7rem;color:var(--mu);margin-bottom:3px}
+.kpi strong{font-size:1rem;color:var(--ac);overflow-wrap:anywhere}
+.cl{list-style:none;display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.ci{display:flex;align-items:flex-start;gap:9px;padding:9px 11px;border-radius:10px;background:var(--in);border:1px solid var(--bd);font-size:.84rem;cursor:pointer}
+.ci input[type=checkbox]{width:17px;height:17px;margin-top:2px;accent-color:var(--ac);flex-shrink:0}
+.ci.dn span{text-decoration:line-through;color:var(--mu)}
+table.pt{width:100%;border-collapse:collapse;font-size:.8rem;margin-top:8px}
+table.pt th,table.pt td{border:1px solid var(--bd);padding:6px 5px;text-align:left;vertical-align:middle}
+table.pt th{background:var(--soft);color:var(--tx);font-weight:700;font-size:.74rem}
+table.pt input[type=number],table.pt input[type=text]{padding:5px 6px;font-size:.78rem}
+table.pt td.num{text-align:right;white-space:nowrap}
+table.pt td.inc{width:28px;text-align:center}
+.pt-tot{display:grid;grid-template-columns:1fr auto;gap:6px 10px;margin-top:10px;font-size:.86rem}
+.pt-tot .tot{font-weight:800;color:var(--ac);font-size:1rem;text-align:right}
+.pt-extra{margin-top:8px;padding:10px;border-radius:10px;background:var(--in);border:1px solid var(--bd)}
+.pt-extra h3{margin-top:0}
+.photo-preview{margin-top:10px;max-width:100%;max-height:200px;border-radius:10px;border:1px solid var(--bd);display:none;object-fit:contain;background:#000}
+.ai-output{margin-top:12px;padding:12px;border-radius:12px;background:var(--in);border:1px solid var(--bd);white-space:pre-wrap;overflow-wrap:anywhere;font-size:.86rem;line-height:1.55;max-height:400px;overflow-y:auto}
+.quiz-q{padding:10px;border-radius:10px;background:var(--in);border:1px solid var(--bd);margin-top:8px}
+.quiz-q .opts{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.quiz-q label{display:flex;align-items:center;gap:8px;font-size:.84rem;cursor:pointer}
+.quiz-q input[type=radio]{width:16px;height:16px;accent-color:var(--ac)}
+.quiz-fb{margin-top:6px;font-size:.8rem;font-weight:600}
+.quiz-fb.ok{color:var(--ok)} .quiz-fb.err{color:var(--dg)}
+.cert-box{margin-top:12px;padding:14px;border:2px solid var(--ac);border-radius:12px;background:var(--in)}
+.cert-box h2{color:var(--ac);margin-bottom:6px}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%) translateY(70px);background:var(--ok);color:#042f2e;font-weight:700;padding:9px 16px;border-radius:999px;font-size:.82rem;opacity:0;transition:.2s;z-index:200;pointer-events:none;max-width:92vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.toast.err{background:var(--dg);color:#fff}
+@media print{
+  body{background:#fff;color:#000}
+  header,.drawer,.backdrop,.toast,.no-print,main{display:none!important}
+  #printArea{display:block!important;padding:0;margin:0;color:#000;background:#fff}
+  #printArea h1{font-size:20px;margin:0 0 6px;color:#000}
+  #printArea h2{font-size:15px;margin:14px 0 6px;color:#000;border-bottom:1px solid #999;padding-bottom:2px}
+  #printArea h3{font-size:13px;margin:10px 0 4px;color:#000}
+  #printArea table{width:100%;border-collapse:collapse;font-size:12px;margin:6px 0}
+  #printArea th,#printArea td{border:1px solid #666;padding:4px 5px;text-align:left}
+  #printArea th{background:#eee}
+  #printArea td.num{text-align:right}
+  #printArea .pt-tot{margin-top:8px;font-size:12px}
+  #printArea .foot{margin-top:18px;font-size:11px;color:#555;border-top:1px solid #999;padding-top:6px}
+  #printArea .kpi{display:inline-block;border:1px solid #999;border-radius:6px;padding:6px 8px;margin:3px 4px 3px 0}
+  #printArea .kpi span{display:block;font-size:10px;color:#555}
+  #printArea .kpi strong{font-size:13px}
+  #printArea ul{padding-left:18px;margin:4px 0}
+  #printArea img{max-width:100%;max-height:300px;border:1px solid #999;border-radius:6px}
+}
+#printArea{display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg class="logo" viewBox="0 0 64 64" aria-hidden="true">
+      <rect x="4" y="4" width="56" height="56" rx="12" fill="#0f172a" stroke="#f59e0b" stroke-width="3"/>
+      <polygon points="35,12 21,34 31,34 28,52 43,29 33,29" fill="#f59e0b"/>
+    </svg>
+    <div>
+      <h1>Electricidad del Automotor</h1>
+      <p id="hdrSub">Curso completo</p>
+    </div>
+  </div>
+  <button class="icon-btn" id="openMenuBtn" aria-label="Abrir menú">☰</button>
+</header>
+
+<div class="backdrop" id="backdrop"></div>
+<aside class="drawer" id="drawer">
+  <h2>Electricidad del Automotor</h2>
+  <div class="gt">Curso</div>
+  <button class="di on" data-tab="m0">0. Seguridad y herramientas</button>
+  <button class="di" data-tab="m1">1. Fundamentos eléctricos</button>
+  <button class="di" data-tab="m2">2. Sistema de carga</button>
+  <button class="di" data-tab="m3">3. Sistema de arranque</button>
+  <button class="di" data-tab="m4">4. Baterías y gestión</button>
+  <button class="di" data-tab="m5">5. Iluminación y señalización</button>
+  <button class="di" data-tab="m6">6. Cableado, fusibles y relés</button>
+  <button class="di" data-tab="m7">7. Electrónica y multiplexado</button>
+  <button class="di" data-tab="m8">8. Diésel y gasoleros</button>
+  <button class="di" data-tab="m9">9. Camiones y colectivos</button>
+  <button class="di" data-tab="m10">10. Híbridos y eléctricos</button>
+  <button class="di" data-tab="m11">11. Monopatín, bici y moto eléctrica</button>
+  <button class="di" data-tab="m12">12. Prácticas guiadas</button>
+  <button class="di" data-tab="m13">13. Presupuesto</button>
+  <button class="di" data-tab="m14">14. Examen final</button>
+  <div class="gt">IA</div>
+  <button class="di" data-tab="ia">🤖 Asistente IA</button>
+  <div class="gt">Acciones</div>
+  <button class="di" id="printBudgetBtn">🖨️ PDF del presupuesto</button>
+  <button class="di" id="printProjectBtn">🖨️ PDF del proyecto completo</button>
+  <button class="di" id="printCertBtn">🖨️ Certificado PDF</button>
+  <div class="gt">Ajustes</div>
+  <button class="di" id="themeBtn">🌙 Tema claro/oscuro</button>
+  <button class="di dg" id="resetBtn">🗑️ Reiniciar datos</button>
+</aside>
+
+<main>
+  <div id="modulosHost"></div>
+</main>
+
+<div class="toast" id="toast">Listo</div>
+<div id="printArea"></div>
+<!-- MÓDULO 0 -->
+<section class="tp on" id="tab-m0">
+  <div class="card">
+    <h2>Módulo 0 — Seguridad y herramientas</h2>
+    <p class="mu">Antes de tocar un cable, entendé los riesgos y las herramientas mínimas. En 12V/24V el riesgo de electrocución es bajo, pero el riesgo de incendio, cortocircuito y arco eléctrico es real. En híbridos/EV hay alta tensión (200–800V DC) y no se improvisa.</p>
+    <h3>Reglas de oro</h3>
+    <ul class="cl" id="m0Reglas"></ul>
+    <h3>Herramientas mínimas</h3>
+    <ul class="cl" id="m0Tools"></ul>
+    <h3>Tabla de riesgos por sistema</h3>
+    <div id="m0Riesgos"></div>
+    <h3>Práctica guiada</h3>
+    <ul class="cl" id="m0Prac"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 0</h2><div id="quiz-m0"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto del tablero / conector / manual<input type="file" id="m0Photo" accept="image/*"></label>
+      <img id="m0Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m0ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m0Prompt" placeholder="Ej: Tengo un tablero de fusibles de un Gol 2015 y no sé qué fusible corresponde a la luz de posición. Adjunto foto del tablero y del manual."></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m0">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m0" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m0" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m0Status"></div>
+      <div class="ai-output" id="m0Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 1 -->
+<section class="tp" id="tab-m1">
+  <div class="card">
+    <h2>Módulo 1 — Fundamentos eléctricos aplicados</h2>
+    <p class="mu">Ley de Ohm, potencia, serie/paralelo, caída de tensión y cómo medir en el vehículo sin romper nada.</p>
+    <h3>Fórmulas clave</h3>
+    <div id="m1Formulas"></div>
+    <h3>Tabla de secciones de cable (12V)</h3>
+    <div id="m1Cables"></div>
+    <h3>Mediciones típicas</h3>
+    <div id="m1Med"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m1Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 1</h2><div id="quiz-m1"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto / esquema<input type="file" id="m1Photo" accept="image/*"></label>
+      <img id="m1Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m1ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m1Prompt" placeholder="Ej: Necesito calcular la sección de cable para una bomba de 12V 10A a 6 metros con caída máxima de 0,5V."></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m1">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m1" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m1" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m1Status"></div>
+      <div class="ai-output" id="m1Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 2 -->
+<section class="tp" id="tab-m2">
+  <div class="card">
+    <h2>Módulo 2 — Sistema de carga</h2>
+    <p class="mu">Alternador, regulador, rectificador, correa, polea. Medición de tensión en reposo y con carga, rizado AC y caída de tensión.</p>
+    <h3>Componentes</h3>
+    <ul class="cl" id="m2Comp"></ul>
+    <h3>Tabla de valores esperados</h3>
+    <div id="m2Vals"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m2Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 2</h2><div id="quiz-m2"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto del alternador / correa / tablero<input type="file" id="m2Photo" accept="image/*"></label>
+      <img id="m2Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m2ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m2Prompt" placeholder="Ej: Alternador de Gol Trend 2014, tensión en reposo 12,4V y con motor encendido 13,2V. ¿Qué puede estar fallando?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m2">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m2" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m2" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m2Status"></div>
+      <div class="ai-output" id="m2Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 3 -->
+<section class="tp" id="tab-m3">
+  <div class="card">
+    <h2>Módulo 3 — Sistema de arranque</h2>
+    <p class="mu">Motor de arranque, solenoide, relé, contactor, reducción. Arranque 12V y 24V. Caída de tensión en cables y masas.</p>
+    <h3>Componentes</h3>
+    <ul class="cl" id="m3Comp"></ul>
+    <h3>Tabla de valores esperados</h3>
+    <div id="m3Vals"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m3Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 3</h2><div id="quiz-m3"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto del motor de arranque / solenoide<input type="file" id="m3Photo" accept="image/*"></label>
+      <img id="m3Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m3ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m3Prompt" placeholder="Ej: Camioneta diésel 2008, al girar la llave hace clic pero no arranca. Batería nueva. ¿Qué mido primero?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m3">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m3" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m3" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m3Status"></div>
+      <div class="ai-output" id="m3Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 4 -->
+<section class="tp" id="tab-m4">
+  <div class="card">
+    <h2>Módulo 4 — Baterías y gestión de energía</h2>
+    <p class="mu">Plomo-ácido, AGM, EFB, litio 12V. Capacidad, CCA, carga, sulfatación, sensor IBS, start-stop, doble batería.</p>
+    <h3>Tipos de batería</h3>
+    <div id="m4Tipos"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m4Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 4</h2><div id="quiz-m4"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de batería / etiqueta / sensor<input type="file" id="m4Photo" accept="image/*"></label>
+      <img id="m4Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m4ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m4Prompt" placeholder="Ej: Batería AGM 70Ah 760 CCA en auto con start-stop. Al medir en reposo da 12,1V. ¿Está sulfatada o descargada?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m4">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m4" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m4" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m4Status"></div>
+      <div class="ai-output" id="m4Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 5 -->
+<section class="tp" id="tab-m5">
+  <div class="card">
+    <h2>Módulo 5 — Iluminación y señalización</h2>
+    <p class="mu">Halógeno, xenón, LED, matriz adaptativa. Luces de auto, camión y colectivo. Can bus y lámparas con resistencia.</p>
+    <h3>Tipos de lámpara</h3>
+    <div id="m5Tipos"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m5Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 5</h2><div id="quiz-m5"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de la óptica / lámpara / tablero<input type="file" id="m5Photo" accept="image/*"></label>
+      <img id="m5Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m5ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m5Prompt" placeholder="Ej: Cambié la lámpara de posición por LED y ahora el tablero marca error de lámpara. ¿Cómo lo resuelvo?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m5">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m5" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m5" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m5Status"></div>
+      <div class="ai-output" id="m5Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 6 -->
+<section class="tp" id="tab-m6">
+  <div class="card">
+    <h2>Módulo 6 — Cableado, fusibles y relés</h2>
+    <p class="mu">Fusibles, relés, mazos, terminales, crimpado, sellado. Cómo leer un esquema y cómo reparar un mazo.</p>
+    <h3>Tabla de fusibles y relays</h3>
+    <div id="m6Tabla"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m6Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 6</h2><div id="quiz-m6"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de la caja de fusibles / relé / mazo<input type="file" id="m6Photo" accept="image/*"></label>
+      <img id="m6Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m6ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m6Prompt" placeholder="Ej: Tengo un rele de 4 patas que no sé si es de 12V o 24V, y un fusible de 15A que se quema al poner la luz alta."></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m6">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m6" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m6" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m6Status"></div>
+      <div class="ai-output" id="m6Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+<!-- MÓDULO 7 -->
+<section class="tp" id="tab-m7">
+  <div class="card">
+    <h2>Módulo 7 — Electrónica y multiplexado</h2>
+    <p class="mu">Sensores, actuadores, ECU, TCU, BCM, ABS/ESP, airbag, inmovilizador. CAN bus, LIN, FlexRay, J1939. Diagnóstico con escáner, valores en vivo, pruebas de actuadores y osciloscopio.</p>
+    <h3>Tabla de buses y velocidades</h3>
+    <div id="m7Buses"></div>
+    <h3>Tabla de sensores típicos</h3>
+    <div id="m7Sensores"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m7Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 7</h2><div id="quiz-m7"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto del tablero / conector / escáner<input type="file" id="m7Photo" accept="image/*"></label>
+      <img id="m7Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m7ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m7Prompt" placeholder="Ej: Escáner marca U0100 (pérdida de comunicación con ECM) en un auto 2012. ¿Qué reviso y en qué orden?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m7">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m7" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m7" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m7Status"></div>
+      <div class="ai-output" id="m7Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 8 -->
+<section class="tp" id="tab-m8">
+  <div class="card">
+    <h2>Módulo 8 — Diésel y gasoleros</h2>
+    <p class="mu">Particularidades eléctricas del diésel: bujías de precalentamiento, bomba, inyectores, EGR, DPF, AdBlue. Sensores de rail, presión, temperatura de gases. Arranque en frío y relé de bujías.</p>
+    <h3>Tabla de componentes eléctricos diésel</h3>
+    <div id="m8Comp"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m8Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 8</h2><div id="quiz-m8"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de bujías / bomba / conector<input type="file" id="m8Photo" accept="image/*"></label>
+      <img id="m8Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m8ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m8Prompt" placeholder="Ej: Hilux 2010 diésel, arranca en caliente pero en frío le cuesta. ¿Bujías, relé de precalentamiento o batería?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m8">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m8" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m8" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m8Status"></div>
+      <div class="ai-output" id="m8Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 9 -->
+<section class="tp" id="tab-m9">
+  <div class="card">
+    <h2>Módulo 9 — Camiones y colectivos (24V, J1939)</h2>
+    <p class="mu">Arquitectura 24V, masa flotante, doble batería. Chasis y carrocería: luces, puertas, rampas, aire acondicionado, cartelería. Multiplexado J1939 y diagnóstico con escáner pesado.</p>
+    <h3>Arquitectura 24V</h3>
+    <div id="m9Arq"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m9Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 9</h2><div id="quiz-m9"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de caja de baterías / chasis / tablero<input type="file" id="m9Photo" accept="image/*"></label>
+      <img id="m9Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m9ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m9Prompt" placeholder="Ej: Colectivo urbano 2014, luz de tablero intermitente, 24V. ¿Dónde empiezo a medir?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m9">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m9" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m9" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m9Status"></div>
+      <div class="ai-output" id="m9Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 10 -->
+<section class="tp" id="tab-m10">
+  <div class="card">
+    <h2>Módulo 10 — Híbridos y eléctricos</h2>
+    <p class="mu">Alta tensión 200–800V DC, cables naranja, conectores, enclavamientos, batería de tracción, BMS, contactores, precharge, fusibles HV, inversor, motor eléctrico, freno regenerativo, cargador onboard y puerto de carga. Híbridos HEV, PHEV, MHEV 48V.</p>
+    <h3>Tabla de componentes HV</h3>
+    <div id="m10Comp"></div>
+    <h3>Seguridad HV</h3>
+    <ul class="cl" id="m10Seg"></ul>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m10Fallas"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 10</h2><div id="quiz-m10"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de conector naranja / batería HV / tablero<input type="file" id="m10Photo" accept="image/*"></label>
+      <img id="m10Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m10ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m10Prompt" placeholder="Ej: Toyota Prius 2012 con luz de advertencia híbrida. ¿Qué pruebas de aislamiento y BMS puedo hacer sin desenergizar?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m10">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m10" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m10" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m10Status"></div>
+      <div class="ai-output" id="m10Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 11 -->
+<section class="tp" id="tab-m11">
+  <div class="card">
+    <h2>Módulo 11 — Monopatín, bicicletas y moto eléctrica</h2>
+    <p class="mu">Baterías 36V/48V/60V/72V, celdas 18650/21700, BMS, controladora, motor hub o central, sensores Hall, acelerador, freno, display, cargador. Diagnóstico y presupuesto típico.</p>
+    <h3>Tabla de componentes</h3>
+    <div id="m11Comp"></div>
+    <h3>Fallas típicas</h3>
+    <ul class="cl" id="m11Fallas"></ul>
+    <h3>Seguridad y armado</h3>
+    <ul class="cl" id="m11Seg"></ul>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 11</h2><div id="quiz-m11"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de batería / controladora / display<input type="file" id="m11Photo" accept="image/*"></label>
+      <img id="m11Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m11ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m11Prompt" placeholder="Ej: Monopatín 48V 15Ah que enciende pero corta en subida. ¿Batería, BMS, controladora o motor?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m11">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m11" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m11" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m11Status"></div>
+      <div class="ai-output" id="m11Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 12 -->
+<section class="tp" id="tab-m12">
+  <div class="card">
+    <h2>Módulo 12 — Prácticas guiadas</h2>
+    <p class="mu">Prácticas por tipo de vehículo y por falla. Cada práctica tiene objetivo, mediciones, valores esperados y conclusión.</p>
+    <div id="m12Prac"></div>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 12</h2><div id="quiz-m12"></div></div>
+  <div class="card">
+    <h2>📷 Foto + IA</h2>
+    <div class="ai-block">
+      <label class="f">Foto de la práctica / medición<input type="file" id="m12Photo" accept="image/*"></label>
+      <img id="m12Preview" class="photo-preview" alt="Vista previa">
+      <div class="row"><button class="btn-d" id="m12ClearPhoto" style="display:none">✕ Quitar foto</button></div>
+      <label class="f" style="margin-top:8px">Descripción<textarea id="m12Prompt" placeholder="Ej: Estoy midiendo caída de tensión en el cable de masa de un camión 24V y me da 1,2V con motor de arranque. ¿Está mal?"></textarea></label>
+      <div class="row">
+        <button class="btn btn-i" data-ia="m12">🚀 Analizar con IA</button>
+        <button class="btn btn-s" data-iaapply="m12" style="display:none">📥 Volcar a esta pestaña</button>
+        <button class="btn btn-s" data-iacopy="m12" style="display:none">📋 Copiar</button>
+      </div>
+      <div class="mu" id="m12Status"></div>
+      <div class="ai-output" id="m12Output" style="display:none"></div>
+    </div>
+  </div>
+</section>
+
+<!-- MÓDULO 13 -->
+<section class="tp" id="tab-m13">
+  <div class="card">
+    <h2>Módulo 13 — Presupuesto de reparación eléctrica</h2>
+    <p class="mu">Cargá ítems, cantidades, precio unitario, mano de obra (horas × $/h) y desperdicio. Mano de obra y desperdicio están vacíos por defecto, editables.</p>
+    <div id="m13Budget"></div>
+  </div>
+  <div class="card"><h2>📝 Cuestionario del módulo 13</h2><div id="quiz-m13"></div></div>
+</section>
+
+<!-- MÓDULO 14 EXAMEN -->
+<section class="tp" id="tab-m14">
+  <div class="card">
+    <h2>Módulo 14 — Examen final</h2>
+    <p class="mu">25 preguntas elegidas al azar de todos los módulos. Nombre del alumno en blanco (editable) y puntaje mínimo para aprobar editable (por defecto 70%).</p>
+    <div class="g2">
+      <label class="f">Nombre del alumno<input type="text" id="exNombre" placeholder="Nombre y apellido"></label>
+      <label class="f">Puntaje mínimo para aprobar (%)<input type="number" inputmode="numeric" id="exMin" min="1" max="100" value="70"></label>
+    </div>
+    <div class="row">
+      <button class="btn" id="exStartBtn">▶ Iniciar examen</button>
+      <button class="btn btn-s" id="exResetBtn">↺ Reiniciar examen</button>
+    </div>
+    <div id="exQuiz" style="margin-top:12px"></div>
+    <div class="row" id="exActions" style="display:none">
+      <button class="btn" id="exSubmitBtn">✔ Corregir examen</button>
+    </div>
+    <div id="exResult" style="margin-top:12px"></div>
+  </div>
+  <div class="card" id="certCard" style="display:none">
+    <h2>🎓 Certificado</h2>
+    <p class="mu">El certificado se genera como PDF con el diálogo de impresión de Android (“Guardar como PDF” en Descargas/Documentos).</p>
+    <div class="row">
+      <button class="btn" id="certPrintBtn">🖨️ Generar certificado PDF</button>
+    </div>
+  </div>
+</section>
+
+<!-- ASISTENTE IA GENERAL -->
+<section class="tp" id="tab-ia">
+  <div class="card">
+    <h2>🤖 Asistente IA</h2>
+    <div class="g2">
+      <label class="f">API Key
+        <input type="password" id="orKey" placeholder="sk-or-v1-..." autocomplete="off">
+      </label>
+      <label class="f">Modelo
+        <select id="orModel">
+          <option value="auto" selected>Auto (gratuitos)</option>
+          <option value="openrouter/free">openrouter/free</option>
+          <option value="google/gemini-2.0-flash-exp:free">gemini flash free</option>
+          <option value="meta-llama/llama-3.2-11b-vision-instruct:free">llama vision free</option>
+          <option value="qwen/qwen2.5-vl-32b-instruct:free">qwen vl free</option>
+        </select>
+      </label>
+    </div>
+    <div class="box">
+      <label class="f">Foto (opcional)
+        <input type="file" id="orPhoto" accept="image/*">
+      </label>
+      <img id="orPreview" class="photo-preview" alt="Vista previa">
+      <div class="row">
+        <button class="btn-d" id="orClearPhoto" style="display:none">✕ Quitar foto</button>
+      </div>
+    </div>
+    <label class="f" style="margin-top:10px">Descripción
+      <textarea id="orPrompt" placeholder="Ej: Alternador de camión 24V que no carga, ¿qué mido?"></textarea>
+    </label>
+    <div class="row">
+      <button class="btn btn-i" id="orSendBtn">🚀 Analizar</button>
+      <button class="btn btn-s" id="orCopyBtn" style="display:none">📋 Copiar</button>
+    </div>
+    <div id="orStatus" class="mu" style="margin-top:8px"></div>
+    <div id="orOutput" class="ai-output" style="display:none"></div>
+  </div>
+</section>
+<script>
+(function(){
+  'use strict';
+  var KEY = 'electricidad_automotor_v1';
+  var $ = function(id){ return document.getElementById(id); };
+  function es(s){ return String(s).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]);}); }
+  function num(v,d){ var n = parseFloat(v); return isNaN(n) ? (d || 0) : n; }
+  function fmt(n){ return (Math.round((n||0)*100)/100).toFixed(2); }
+  function uid(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,7); }
+
+  var FREE = ['openrouter/free','google/gemini-2.0-flash-exp:free','meta-llama/llama-3.2-11b-vision-instruct:free','qwen/qwen2.5-vl-32b-instruct:free'];
+  var TAB_LABEL = {
+    m0:'Módulo 0 — Seguridad y herramientas',
+    m1:'Módulo 1 — Fundamentos eléctricos',
+    m2:'Módulo 2 — Sistema de carga',
+    m3:'Módulo 3 — Sistema de arranque',
+    m4:'Módulo 4 — Baterías y gestión',
+    m5:'Módulo 5 — Iluminación y señalización',
+    m6:'Módulo 6 — Cableado, fusibles y relés',
+    m7:'Módulo 7 — Electrónica y multiplexado',
+    m8:'Módulo 8 — Diésel y gasoleros',
+    m9:'Módulo 9 — Camiones y colectivos',
+    m10:'Módulo 10 — Híbridos y eléctricos',
+    m11:'Módulo 11 — Monopatín, bici y moto eléctrica',
+    m12:'Módulo 12 — Prácticas guiadas',
+    m13:'Módulo 13 — Presupuesto',
+    m14:'Módulo 14 — Examen final',
+    ia:'Asistente IA'
+  };
+
+  // ====== CONTENIDO DE MÓDULOS ======
+  var CONTENT = {
+    m0: {
+      reglas: [
+        'Antes de trabajar, desconectar batería si el trabajo lo permite (siempre negativo primero).',
+        'No usar anillos, relojes, cadenas ni herramientas con partes metálicas sueltas cerca de bornes.',
+        'En 12V/24V: riesgo bajo de electrocución, alto de cortocircuito e incendio. Tener matafuego ABC a mano.',
+        'En híbridos/EV: alta tensión (200–800V DC). No tocar cables naranja sin formación y EPP clase 0.',
+        'Verificar ausencia de tensión con multímetro antes de tocar. Nunca confiar solo en el color del cable.',
+        'Trabajar con buena luz, vehículo frenado, cambio en P/N y llave fuera del contacto.',
+        'No improvisar puentes ni puentear fusibles. Usar fusible de prueba o lámpara serie.',
+        'En camiones/colectivos: bloquear ruedas, usar calzos y señalizar el área.'
+      ],
+      tools: [
+        'Multímetro digital CAT III (mín. 600V DC/AC) con puntas finas',
+        'Pinza amperométrica DC/AC (para arranque y carga)',
+        'Lámpara de prueba o probador de continuidad con fusible',
+        'Juego de destornilladores, llaves combinadas y tubos',
+        'Crimpadora de terminales, pelacables, termocontraíble',
+        'Escáner OBD-II (ELM327 o profesional)',
+        'Osciloscopio automotriz (recomendado) para CAN, inyectores y sensores',
+        'Guantes dieléctricos, lentes, botines de seguridad',
+        'Para híbridos/EV: guantes clase 0, pértiga, multímetro CAT III 1000V, aislamiento'
+      ],
+      riesgos: [
+        ['12V auto/nafta', 'Bajo riesgo de shock. Alto riesgo de cortocircuito y quemadura por arco.'],
+        ['24V camión/colectivo', 'Bajo shock, pero mayor corriente de cortocircuito. Cuidado con herramientas y anillos.'],
+        ['Diésel con bujías', 'Cuidado con relé de precalentamiento y cables con alta corriente.'],
+        ['Híbrido HEV/PHEV', 'Alta tensión DC. Riesgo de shock grave. Requiere EPP y procedimiento.'],
+        ['Eléctrico EV', 'Alta tensión DC (400–800V) y alta corriente. Solo personal formado.'],
+        ['Monopatín/bici/moto eléctrica', 'Batería de litio con riesgo de cortocircuito y fuego si se perfora o corta.']
+      ],
+      prac: [
+        'Medir tensión de batería en reposo con multímetro (esperado 12,4–12,7V en auto; 24,4–25,4V en camión).',
+        'Verificar que el multímetro esté en rango correcto antes de conectar.',
+        'Probar continuidad de un fusible sano y uno quemado (resistencia <1Ω sano, abierto en quemado).',
+        'Desconectar borne negativo y volver a conectar apretando a 10–12 N·m (según manual).'
+      ]
+    },
+    m1: {
+      formulas: [
+        ['Ley de Ohm', 'V = I × R  →  I = V / R  →  R = V / I'],
+        ['Potencia', 'P = V × I  →  P(W) = V × A'],
+        ['Caída de tensión en cable', 'ΔV = (2 × L × I × ρ) / S  (ida y vuelta). ρ cobre ≈ 0,0172 Ω·mm²/m'],
+        ['Caída admisible típica 12V', '≤ 0,3V en circuitos críticos; ≤ 0,5V en accesorios'],
+        ['Serie de baterías', 'Vtotal = V1 + V2; Ah igual; capacidad energética se suma en Wh'],
+        ['Paralelo de baterías', 'Vtotal = V; Ah se suma; nunca mezclar baterías de distinta edad/tipo']
+      ],
+      cables: [
+        ['0,75 mm²', '6–8 A', 'Luces, señalización, sensores'],
+        ['1,0 mm²', '8–12 A', 'Luces auxiliares, relés de baja corriente'],
+        ['1,5 mm²', '12–18 A', 'Luces principales, bomba de nafta chica'],
+        ['2,5 mm²', '18–25 A', 'Bomba de agua, ventiladores chicos'],
+        ['4,0 mm²', '25–35 A', 'Bocina, tomas 12V, auxiliares'],
+        ['6,0 mm²', '35–50 A', 'Arranque chico, alternador chico'],
+        ['10 mm²', '50–70 A', 'Alternador mediano, arranque mediano'],
+        ['16 mm²', '70–100 A', 'Arranque grande, camión chico'],
+        ['25–35 mm²', '100–200 A', 'Arranque camión/colectivo']
+      ],
+      med: [
+        ['Tensión batería en reposo', '12,4–12,7V (12V) / 24,4–25,4V (24V)'],
+        ['Tensión con motor en marcha', '13,6–14,6V (12V) / 27,2–28,8V (24V)'],
+        ['Caída en masa de motor de arranque', '≤ 0,3V (12V) / ≤ 0,6V (24V)'],
+        ['Consumo en reposo (auto apagado)', '≤ 50 mA típico; ≤ 80 mA con módulos modernos']
+      ],
+      fallas: [
+        'Borne flojo o sulfatado: tensión cae al pedir arranque, se calienta el borne.',
+        'Cable con sección insuficiente: caída de tensión alta, arranque lento, luces tenues.',
+        'Masa corroída: síntomas erráticos, luces que titilan, sensores con lecturas raras.',
+        'Cortocircuito por cable pelado: quema fusible o fusible principal, olor a quemado.',
+        'Fusible de mayor amperaje del debido: riesgo de incendio. Nunca reemplazar por uno más grande.'
+      ]
+    },
+    m2: {
+      comp: [
+        'Alternador: rotor, estator, rectificador (6 diodos), regulador (interno o en ECU).',
+        'Correa: poli-V, tensor automático, polea desacoplable (OAP) en alternadores modernos.',
+        'Cable de excitación (D+/L) y cable de carga (B+) hacia batería.',
+        'Luz de tablero de batería (testigo): indica falla de carga.',
+        'Batería: reservorio de energía y estabilizador de tensión.'
+      ],
+      vals: [
+        ['Tensión en reposo', '12,4–12,7V / 24,4–25,4V'],
+        ['Tensión con motor encendido (ralentí)', '13,6–14,6V / 27,2–28,8V'],
+        ['Tensión a 2000 rpm', '≥ 14,2V (12V) / ≥ 28,0V (24V)'],
+        ['Rizado AC en batería', '≤ 0,5V AC (12V) / ≤ 1,0V AC (24V)'],
+        ['Caída en cable B+', '≤ 0,3V con carga de 20–30A'],
+        ['Corriente máxima alternador', 'según especificación (ej. 90A, 120A, 150A)']
+      ],
+      fallas: [
+        'Escobillas gastadas: carga intermitente, luz de batería que aparece y desaparece.',
+        'Regulador defectuoso: sobretensión (quema lámparas) o subtensión (batería descargada).',
+        'Diodo quemado: rizado AC alto, ruido en radio, luz de carga.',
+        'Correa patinando: chillido, carga baja en ralentí.',
+        'Polea desacoplable trabada: ruido, rotura de correa, carga irregular.'
+      ]
+    },
+    m3: {
+      comp: [
+        'Motor de arranque: inducido, campo, escobillas, bujes, embrague de rueda libre.',
+        'Solenoide (automático): contactor de alta corriente + bobina de atracción/mantenimiento.',
+        'Relé de arranque (en algunos vehículos) y relé de seguridad.',
+        'Cable de masa de motor y cable positivo desde batería.',
+        'En camiones/colectivos: relé de arranque y contactor 24V, a veces con botonera en chasis.'
+      ],
+      vals: [
+        ['Caída en cable positivo al arranque', '≤ 0,5V (12V) / ≤ 1,0V (24V)'],
+        ['Caída en masa al arranque', '≤ 0,3V (12V) / ≤ 0,6V (24V)'],
+        ['Consumo de arranque típico nafta', '150–250A pico'],
+        ['Consumo de arranque típico diésel chico', '250–400A pico'],
+        ['Consumo camión/colectivo 24V', 'según motor (500–1000A pico en frío)'],
+        ['Tensión en solenoide durante arranque', '≥ 9,6V (12V) / ≥ 19,2V (24V)']
+      ],
+      fallas: [
+        'Solenoide hace clic y no gira: batería baja, masa mala, escobillas gastadas o contactor quemado.',
+        'Gira lento: batería baja, cable con sección insuficiente, caída en masa.',
+        'No hace nada: relé de arranque, fusible, llave de contacto, inmovilizador, cable de señal.',
+        'Gira y no engancha: embrague de rueda libre, dientes de corona dañados.',
+        'Sigue girando al soltar la llave: solenoide pegado, relé pegado, llave trabada.'
+      ]
+    },
+    m4: {
+      tipos: [
+        ['Plomo-ácido (húmeda)', 'Autos nafta/diésel, camionetas viejas. Requiere mantenimiento (agua destilada). 12V/24V.'],
+        ['AGM', 'Start-stop y vehículos con carga electrónica. Ciclo profundo parcial. 12V.'],
+        ['EFB', 'Start-stop económico. Mejor que plomo, menor que AGM.'],
+        ['Litio 12V (LiFePO4)', 'Reemplazo directo en algunos casos. Requiere BMS y cargador compatible.'],
+        ['Auxiliar / doble batería', '4x4, camionetas, camiones con cargas auxiliares. Aislador diode/relé/DC-DC.'],
+        ['Tracción HV (híbridos/EV)', 'Litio NMC/LFP, 200–800V. BMS dedicado, refrigeración activa.']
+      ],
+      fallas: [
+        'Sulfatación: tensión en reposo baja (12,1V o menos), CCA bajo, no retiene carga.',
+        'Cortocircuito interno: tensión cae abruptamente con carga, se calienta.',
+        'Celda desbalanceada (AGM/EFB): carga desigual, vida útil corta.',
+        'Sensor IBS defectuoso: BCM carga mal, start-stop no funciona.',
+        'Doble batería mal aislada: descarga la principal, impide arranque.'
+      ]
+    },
+    m5: {
+      tipos: [
+        ['Halógeno H4/H7/H11', '12V 55/60W típico. Consumo alto, buena penetración.'],
+        ['Xenón (HID)', 'Requiere balasto y alta tensión inicial (25kV). No tocar el vidrio con los dedos.'],
+        ['LED', 'Bajo consumo. En vehículos con CAN bus puede requerir resistencia/codificación.'],
+        ['Matriz adaptativa', 'LEDs direccionables por módulo. Diagnóstico por escáner.'],
+        ['Luces de camión/colectivo', 'Balizas, laterales, cartel de línea, luz de cabina. 24V en camiones y colectivos.'],
+        ['Luces auxiliares', 'Faro auxiliar, barra LED, luces de trabajo. Revisar relé y fusible.']
+      ],
+      fallas: [
+        'Lámpara LED con error en tablero: falta resistencia/codificación.',
+        'Luz intermitente: masa floja, conector oxidado, lámpara por fallar.',
+        'Una luz no enciende: fusible, lámpara, portalámpara, cable, masa.',
+        'Luces titilan con motor en marcha: rizado del alternador o mala masa.',
+        'Luces de giro rápidas: lámpara quemada o resistencia incorrecta.'
+      ]
+    },
+    m6: {
+      tabla: [
+        ['Fusible 5A', 'Circuitos de señal, sensores, módulos chicos'],
+        ['Fusible 10A', 'Luces bajas, bocina chica, bomba de nafta chica'],
+        ['Fusible 15A', 'Luces altas, tomas 12V, ventiladores chicos'],
+        ['Fusible 20A', 'Aire acondicionado, luneta térmica, bocina grande'],
+        ['Fusible 30A', 'Ventiladores grandes, ABS, bomba de agua'],
+        ['Fusible 40–60A', 'Alternador chico, arranque chico, caja de fusibles principal'],
+        ['Fusible 80–150A', 'Alternador grande, arranque, fusible principal (camión)'],
+        ['Relé 4 patas', 'Bobina 85–86, contacto 30–87 (común)'],
+        ['Relé 5 patas', 'Bobina 85–86, contacto 30–87 y 87a (normal cerrado)'],
+        ['Relé con diodo', 'Protección de bobina, respetar polaridad']
+      ],
+      fallas: [
+        'Fusible quemado repetidamente: cortocircuito aguas abajo. Nunca poner uno de mayor amperaje.',
+        'Relé que no cierra: bobina abierta, contacto quemado, conector flojo.',
+        'Relé que queda pegado: contactos soldados, diodo en corto.',
+        'Mazo con humedad: corrosión verde en terminales, fallas intermitentes.',
+        'Empalme mal hecho: resistencia alta, calentamiento, falla intermitente.'
+      ]
+    },
+    m7: {
+      buses: [
+        ['CAN 2.0A/B (HS)', '500 kbps típico', 'Motor, ABS, airbag, BCM, tablero'],
+        ['CAN MS (Medium Speed)', '125 kbps', 'Confort, puertas, clima'],
+        ['CAN LS (Low Speed)', '50–125 kbps', 'Cierre centralizado, espejos'],
+        ['LIN', '10–20 kbps', 'Alternador inteligente, sensor de lluvia, actuadores simples'],
+        ['FlexRay', '10 Mbps', 'Vehículos premium, dirección y suspensión activa'],
+        ['J1939 (SAE)', '250 kbps / 500 kbps', 'Camiones, colectivos, maquinaria pesada'],
+        ['ISO 9141 / KWP2000', '10,4 kbps', 'Vehículos viejos (pre-CAN)']
+      ],
+      sensores: [
+        ['CKP (cigüeñal)', 'Inductivo o Hall', 'RPM y posición del cigüeñal'],
+        ['CMP (árbol de levas)', 'Hall', 'Sincronización de válvulas'],
+        ['MAP', 'Piezoeléctrico', 'Presión de admisión'],
+        ['MAF', 'Hilo caliente', 'Masa de aire'],
+        ['TPS / Pedal', 'Potenciométrico o Hall', 'Posición de acelerador'],
+        ['Lambda (O2)', 'Zirconio / banda ancha', 'Mezcla aire-combustible'],
+        ['Temp. refrigerante', 'NTC', 'Temperatura de motor'],
+        ['Temp. gases (EGT)', 'Termocupla', 'Diésel / DPF'],
+        ['ABS', 'Inductivo / Hall', 'Velocidad de rueda']
+      ],
+      fallas: [
+        'U0100: pérdida de comunicación con ECM → revisar CAN, alimentación, masa del ECM.',
+        'U0121: pérdida con ABS → conector, masa, fusible del módulo.',
+        'Sensor CKP intermitente: falla en caliente, se para y arranca al enfriar.',
+        'CAN bus con resistencia incorrecta: 60Ω entre CAN-H y CAN-L (dos resistencias de 120Ω en paralelo).',
+        'Módulo con agua: fallas erráticas, consumo en reposo alto.'
+      ]
+    },
+    m8: {
+      comp: [
+        ['Bujías de precalentamiento', 'Calientan cámara en frío. 11–12V o 24V según vehículo. Consumo 10–25A cada una.'],
+        ['Relé de bujías', 'Controla el tiempo de precalentamiento (5–15 s según temp).'],
+        ['Bomba de inyección / common rail', 'Electrónica. Sensores de presión y temperatura de rail.'],
+        ['Inyectores', 'Solenoide o piezoeléctricos. Alta tensión en piezo (100–200V).'],
+        ['Válvula EGR eléctrica', 'Controlada por PWM.'],
+        ['DPF', 'Sensor de presión diferencial, temperatura de gases, dosificación de combustible.'],
+        ['AdBlue / SCR', 'Bomba, inyector, sensores NOx, calefactor de tanque y líneas.'],
+        ['MAF / MAP', 'Medición de aire y presión de turbo.']
+      ],
+      fallas: [
+        'Bujía quemada: arranque difícil en frío, humo blanco, olor a combustible.',
+        'Relé de bujías defectuoso: no calienta, arranque en frío largo.',
+        'Sensor de rail defectuoso: código P0087/P0088, corte a alta carga.',
+        'EGR trabada: ralentí inestable, humo negro.',
+        'DPF saturado: luz de DPF, modo limpia, pérdida de potencia.',
+        'AdBlue vacío o sistema con falla: límite de par, mensaje de advertencia.'
+      ]
+    },
+    m9: {
+      arq: [
+        ['Tensión de sistema', '24V nominal (dos baterías 12V en serie).'],
+        ['Masa', 'Masa de chasis; en algunos casos masa flotante.'],
+        ['Alternador', '28V, 80–150A típico en camión/colectivo.'],
+        ['Arranque', '24V, alto consumo en frío (500–1000A pico).'],
+        ['Baterías', '2 × 12V en serie, a veces 4 × 12V (dos series en paralelo) para más capacidad.'],
+        ['Comunicación', 'J1939 (250/500 kbps), conector de diagnóstico de 9 pines (Deutsch).'],
+        ['Luces', '24V; balizas, laterales, cartel de línea, luz de cabina.'],
+        ['Carrocería', 'Puertas, rampas, aire acondicionado, cartelería LED.'],
+        ['Aire comprimido', 'Compresor controlado eléctricamente, sensores de presión.']
+      ],
+      fallas: [
+        'Batería 24V desbalanceada: una 12V sana, otra sulfatada → no arranca.',
+        'Masa de chasis corroída: luces tenues, tablero con fallas, arranque lento.',
+        'Falla en J1939: códigos SPN/FMI, comunicación intermitente con motor o ABS.',
+        'Luz de cartel LED: fuente, cableado o módulo de cartelería.',
+        'Alternador 28V con diodo abierto: rizado AC alto, batería no carga bien.'
+      ]
+    },
+    m10: {
+      comp: [
+        ['Batería de tracción HV', '200–800V DC, litio NMC/LFP. Refrigeración líquida o aire.'],
+        ['BMS', 'Monitorea celdas, controla contactores, aislamiento, temperatura.'],
+        ['Contactores HV', 'Positivo, negativo y precharge (resistor limitador).'],
+        ['Fusible HV', 'Protección de alta corriente.'],
+        ['Inversor / convertidor', 'DC/AC para motor y DC/DC para 12V auxiliar.'],
+        ['Motor eléctrico', 'Síncrono de imán permanente o inducción.'],
+        ['Cargador onboard', 'AC 220V → DC HV. Puerto de carga tipo 2 / CCS / GB/T.'],
+        ['Freno regenerativo', 'Motor como generador, carga batería.'],
+        ['Cables naranja', 'Alta tensión. No tocar sin EPP y formación.'],
+        ['Enclavamientos HV', 'Interlock de servicio: corta HV al desconectar conector.']
+      ],
+      seg: [
+        'Solo personal formado puede intervenir en HV. No improvisar.',
+        'Guantes clase 0, pértiga, multímetro CAT III 1000V, alfombra aislante.',
+        'Protocolo de desenergización: apagar, llave fuera, esperar 5–10 min, medir ausencia de tensión.',
+        'No usar herramientas metálicas cerca de bornes HV.',
+        'Señalizar el vehículo: “Alta tensión – no tocar”.',
+        'Después de trabajar, verificar aislamiento antes de reconectar.'
+      ],
+      fallas: [
+        'Luz de advertencia híbrida: falla en BMS, aislamiento, contactores o sensor.',
+        'Falla de aislamiento: código P0AA6, medición de resistencia <500 Ω/V.',
+        'Contactores pegados: no arranca, o no se apaga HV.',
+        'Cargador no carga: puerto, cable, onboard, BMS.',
+        'Batería de tracción degradada: autonomía menor, SOH bajo.'
+      ]
+    },
+    m11: {
+      comp: [
+        ['Batería', '36V, 48V, 60V o 72V. Celdas 18650/21700 en serie/paralelo. Capacidad 8–30Ah típica.'],
+        ['BMS', 'Protege sobrecarga, sobredescarga, sobrecorriente, temperatura. Balancea celdas.'],
+        ['Controladora (ESC)', 'Convierte DC batería a trifásico para motor. Recibe acelerador, freno, sensores Hall.'],
+        ['Motor', 'Hub (rueda) o central. Potencia 250W–3000W típica.'],
+        ['Sensores Hall', 'Detectan posición del rotor. 3 cables de señal + alimentación.'],
+        ['Acelerador', 'Potenciométrico o Hall. 0,8–4,2V típico.'],
+        ['Display', 'Muestra velocidad, batería, modo. Comunicación UART o línea dedicada.'],
+        ['Cargador', '36V/48V/60V/72V según batería. 2–4A típico.'],
+        ['Freno regenerativo', 'Opcional. Devuelve energía a la batería.']
+      ],
+      fallas: [
+        'No enciende: batería descargada, BMS en protección, llave, fusible.',
+        'Corta en subida: batería con celda débil, BMS por sobrecorriente, controladora limitando.',
+        'Autonomía baja: batería degradada, celda desbalanceada, presión de neumáticos, freno rozando.',
+        'No carga: cargador, conector, BMS, celda con tensión baja.',
+        'Motor tiembla o no arranca: sensor Hall, conector, controladora, fase abierta.',
+        'Display enciende pero no acelera: acelerador, cable, controladora, modo de bloqueo.'
+      ],
+      seg: [
+        'No perforar, cortar ni golpear la batería de litio.',
+        'No cargar con cargador de distinta tensión.',
+        'No soldar celdas sin formación; usar spot welder.',
+        'Almacenar en lugar fresco y seco, no al sol.',
+        'Usar fusible entre batería y controladora.',
+        'Si la batería se hincha o calienta, retirar y reciclar.'
+      ]
+    },
+    m12: {
+      prac: [
+        ['Auto nafta no arranca', 'Medir batería, caída en arranque, chispa, combustible, escáner.'],
+        ['Auto con luz de batería', 'Medir tensión en reposo, con motor encendido, rizado AC del alternador.'],
+        ['Camioneta diésel con arranque difícil en frío', 'Medir bujías, relé de precalentamiento, batería, caída en arranque.'],
+        ['Camión 24V con luces tenues', 'Medir tensión en baterías, masa de chasis, caída en cable de luces.'],
+        ['Colectivo con luz de tablero intermitente', 'Escáner J1939, revisar conectores, masa de carrocería, módulo de tablero.'],
+        ['Híbrido con luz de advertencia', 'Escáner, lectura de códigos HV, aislamiento, BMS, contactores.'],
+        ['Monopatín 48V que corta en subida', 'Medir tensión en reposo, con carga, BMS, controladora, motor.'],
+        ['Moto eléctrica no carga', 'Medir tensión de cargador, conector, BMS, celda por celda.']
+      ]
+    }
+  };
+
+  // ====== PREGUNTAS ======
+  var QUIZ = {
+    m0: [
+      { q:'¿Cuál es el riesgo principal al trabajar en 12V?', o:['Electrocución grave','Cortocircuito e incendio','Quemadura química','Radiación'], a:1 },
+      { q:'Antes de desconectar la batería, ¿qué borne se quita primero?', o:['Positivo','Negativo','Cualquiera','Ambos a la vez'], a:1 },
+      { q:'En híbridos/EV, ¿qué EPP es obligatorio?', o:['Guantes de látex','Guantes clase 0 y multímetro CAT III 1000V','Solo lentes','Nada especial'], a:1 }
+    ],
+    m1: [
+      { q:'Si tengo 12V y 10A, ¿cuál es la resistencia?', o:['120 Ω','1,2 Ω','0,12 Ω','12 Ω'], a:1 },
+      { q:'¿Qué sección de cable uso para 20A en 12V?', o:['0,75 mm²','1,5 mm²','2,5 mm²','16 mm²'], a:2 },
+      { q:'Caída de tensión admisible en masa de arranque 12V:', o:['≤ 3V','≤ 1V','≤ 0,3V','No importa'], a:2 }
+    ],
+    m2: [
+      { q:'Tensión típica con motor en marcha en 12V:', o:['12,0V','13,6–14,6V','15,5V','11,5V'], a:1 },
+      { q:'Rizado AC alto en batería indica:', o:['Batería sulfatada','Diodo del alternador quemado','Correa nueva','Bujía quemada'], a:1 },
+      { q:'Polea desacoplable trabada produce:', o:['Mejor carga','Ruido y rotura de correa','Menos consumo','Nada'], a:1 }
+    ],
+    m3: [
+      { q:'Solenoide hace clic y no gira. Causa probable:', o:['Alternador','Batería baja o masa mala','Bujía','Radiador'], a:1 },
+      { q:'Consumo de arranque típico en nafta:', o:['10–20A','150–250A pico','500A constantes','1A'], a:1 },
+      { q:'Tensión mínima en solenoide durante arranque 12V:', o:['6V','9,6V','12V','14V'], a:1 }
+    ],
+    m4: [
+      { q:'Batería AGM se usa principalmente en:', o:['Autos viejos','Vehículos con start-stop','Motos','Camiones 24V'], a:1 },
+      { q:'Tensión en reposo de batería 12V sana:', o:['11,0V','12,4–12,7V','14,5V','10,5V'], a:1 },
+      { q:'Sensor IBS defectuoso causa:', o:['Mejor carga','Start-stop no funciona','Más CCA','Menos consumo'], a:1 }
+    ],
+    m5: [
+      { q:'Lámpara LED da error en tablero. Solución típica:', o:['Cambiar batería','Resistencia/codificación','Cambiar alternador','Nada'], a:1 },
+      { q:'Luces titilan con motor en marcha. Causa probable:', o:['Rizado del alternador o mala masa','Bujía','Fusible','Radiador'], a:0 },
+      { q:'Luces de giro rápidas indican:', o:['Todo bien','Lámpara quemada o resistencia incorrecta','Alternador','Batería nueva'], a:1 }
+    ],
+    m6: [
+      { q:'Fusible que se quema repetidamente indica:', o:['Fusible chico','Cortocircuito aguas abajo','Alternador','Nada'], a:1 },
+      { q:'Relé 4 patas típico:', o:['Bobina 85–86, contacto 30–87','Solo 2 patas','Solo contacto','Solo bobina'], a:0 },
+      { q:'Nunca se debe:', o:['Usar fusible de mayor amperaje','Medir con multímetro','Cambiar lámpara','Leer esquema'], a:0 }
+    ],
+    m7: [
+      { q:'Código U0100 indica:', o:['Falla de ABS','Pérdida de comunicación con ECM','Bujía','Alternador'], a:1 },
+      { q:'Resistencia típica entre CAN-H y CAN-L:', o:['12 Ω','60 Ω','120 Ω','0 Ω'], a:1 },
+      { q:'Sensor CKP intermitente en caliente causa:', o:['Mejor arranque','Se para y arranca al enfriar','Más potencia','Nada'], a:1 }
+    ],
+    m8: [
+      { q:'Bujía de precalentamiento quemada causa:', o:['Mejor arranque en frío','Arranque difícil en frío','Más potencia','Nada'], a:1 },
+      { q:'DPF saturado produce:', o:['Modo limpia y pérdida de potencia','Más potencia','Mejor consumo','Nada'], a:0 },
+      { q:'AdBlue vacío produce:', o:['Nada','Límite de par y advertencia','Más potencia','Mejor consumo'], a:1 }
+    ],
+    m9: [
+      { q:'Tensión nominal en camión/colectivo:', o:['12V','24V','48V','220V'], a:1 },
+      { q:'Comunicación típica en camión:', o:['CAN 2.0','J1939','LIN','FlexRay'], a:1 },
+      { q:'Batería 24V desbalanceada causa:', o:['Mejor arranque','No arranca o arranque lento','Nada','Más carga'], a:1 }
+    ],
+    m10: [
+      { q:'Tensión típica HV en EV:', o:['12V','200–800V DC','24V','5V'], a:1 },
+      { q:'Cables HV son de color:', o:['Rojo','Naranja','Azul','Verde'], a:1 },
+      { q:'Antes de tocar HV se debe:', o:['Apagar y esperar 5–10 min + medir ausencia de tensión','Tocar directo','Solo apagar','Nada'], a:0 }
+    ],
+    m11: [
+      { q:'Tensión típica de monopatín:', o:['12V','36–72V','220V','5V'], a:1 },
+      { q:'BMS protege contra:', o:['Sobrecarga, sobredescarga, sobrecorriente','Solo sobretensión','Nada','Solo temperatura'], a:0 },
+      { q:'Si la batería de litio se hincha:', o:['Seguir usando','Retirar y reciclar','Cargar más','Pinchar'], a:1 }
+    ],
+    m12: [
+      { q:'Auto nafta no arranca. Primer paso:', o:['Cambiar motor','Medir batería y chispa','Cambiar ECU','Pintar'], a:1 },
+      { q:'Camión 24V con luces tenues:', o:['Medir masa de chasis y caída','Cambiar batería','Pintar','Nada'], a:0 },
+      { q:'Híbrido con luz de advertencia:', o:['Escáner y lectura HV','Ignorar','Cambiar batería 12V','Nada'], a:0 }
+    ],
+    m13: [
+      { q:'Mano de obra en presupuesto se calcula:', o:['Horas × $/h','Solo materiales','Solo desperdicio','Solo IVA'], a:0 },
+      { q:'Desperdicio se aplica sobre:', o:['Subtotal materiales','Mano de obra','IVA','Flete'], a:0 },
+      { q:'IVA típico en Argentina:', o:['10%','21%','30%','0%'], a:1 }
+    ]
+  };
+
+  var BANK = [];
+  Object.keys(QUIZ).forEach(function(m){ QUIZ[m].forEach(function(q){ BANK.push({ m:m, q:q.q, o:q.o, a:q.a }); }); });
+
+  // ====== ESTADO ======
+  function defState(){
+    return {
+      theme:'dark', tab:'m0',
+      quizResp:{}, quizDone:{},
+      budget:{ items:[], meta:{ cliente:'', nombre:'', moHoras:'', mo:'', des:'', flete:'', iva:false } },
+      budgets:[],
+      ex:{ nombre:'', min:70, started:false, questions:[], resp:{}, done:false, score:0, passed:false },
+      orKey:'', orModel:'auto'
+    };
+  }
+  var S = defState();
+  var photos = {};
+  var iaOut = {};
+
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+  function load(){ try{ var r = localStorage.getItem(KEY); if(r) S = Object.assign(defState(), JSON.parse(r)); }catch(e){} }
+
+  var tt=null;
+  function toast(m, err){ var t=$('toast'); if(!t) return; t.textContent=m; t.className='toast on'+(err?' err':''); clearTimeout(tt); tt=setTimeout(function(){ t.className='toast'; }, 2200); }
+  function copyText(txt){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(function(){ toast('Copiado'); }, function(){ fbCopy(txt); });
+    } else fbCopy(txt);
+  }
+  function fbCopy(txt){ try{ var a=document.createElement('textarea'); a.value=txt; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); toast('Copiado'); }catch(e){ toast('No se pudo copiar', true); } }
+
+  function openD(){ $('drawer').classList.add('on'); $('backdrop').classList.add('on'); }
+  function closeD(){ $('drawer').classList.remove('on'); $('backdrop').classList.remove('on'); }
+  function applyTheme(){ var l = S.theme==='light'; document.body.classList.toggle('light', l); var m=document.querySelector('meta[name="theme-color"]'); if(m) m.content = l ? '#ffffff' : '#0b1120'; }
+  function setTab(tab){
+    S.tab = tab;
+    var ps = document.querySelectorAll('.tp'); for(var i=0;i<ps.length;i++) ps[i].classList.toggle('on', ps[i].id === 'tab-'+tab);
+    var bs = document.querySelectorAll('.di[data-tab]'); for(var j=0;j<bs.length;j++) bs[j].classList.toggle('on', bs[j].getAttribute('data-tab') === tab);
+    $('hdrSub').textContent = TAB_LABEL[tab] || 'Curso';
+    save(); closeD();
+  }
+
+  function renderCK(id, items, px){
+    var el = $(id); if(!el) return;
+    el.innerHTML = items.map(function(t,i){
+      var k = px + '_' + i, d = !!S.quizResp[k];
+      return '<li class="ci"><input type="checkbox" data-k="'+es(k)+'"><span>'+es(t)+'</span></li>';
+    }).join('');
+    el.querySelectorAll('input').forEach(function(c){ c.onchange = function(){ var li=this.parentNode; if(li) li.classList.toggle('dn', this.checked); save(); }; });
+  }
+
+  function renderTable(id, rows, heads){
+    var el = $(id); if(!el) return;
+    el.innerHTML = '<table class="pt"><thead><tr>' + heads.map(function(h){ return '<th>'+es(h)+'</th>'; }).join('') + '</tr></thead><tbody>' +
+      rows.map(function(r){ return '<tr>' + r.map(function(c){ return '<td>'+es(c)+'</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+  }
+
+  function renderContent(){
+    var c = CONTENT;
+    if($('m0Reglas')) renderCK('m0Reglas', c.m0.reglas, 'm0_r');
+    if($('m0Tools')) renderCK('m0Tools', c.m0.tools, 'm0_t');
+    if($('m0Riesgos')) renderTable('m0Riesgos', c.m0.riesgos, ['Sistema','Riesgo principal']);
+    if($('m0Prac')) renderCK('m0Prac', c.m0.prac, 'm0_p');
+    if($('m1Formulas')) renderTable('m1Formulas', c.m1.formulas, ['Fórmula','Expresión']);
+    if($('m1Cables')) renderTable('m1Cables', c.m1.cables, ['Sección','Corriente típica','Uso']);
+    if($('m1Med')) renderTable('m1Med', c.m1.med, ['Medición','Valor esperado']);
+    if($('m1Fallas')) renderCK('m1Fallas', c.m1.fallas, 'm1_f');
+    if($('m2Comp')) renderCK('m2Comp', c.m2.comp, 'm2_c');
+    if($('m2Vals')) renderTable('m2Vals', c.m2.vals, ['Magnitud','Valor esperado']);
+    if($('m2Fallas')) renderCK('m2Fallas', c.m2.fallas, 'm2_f');
+    if($('m3Comp')) renderCK('m3Comp', c.m3.comp, 'm3_c');
+    if($('m3Vals')) renderTable('m3Vals', c.m3.vals, ['Magnitud','Valor esperado']);
+    if($('m3Fallas')) renderCK('m3Fallas', c.m3.fallas, 'm3_f');
+    if($('m4Tipos')) renderTable('m4Tipos', c.m4.tipos, ['Tipo','Uso / característica']);
+    if($('m4Fallas')) renderCK('m4Fallas', c.m4.fallas, 'm4_f');
+    if($('m5Tipos')) renderTable('m5Tipos', c.m5.tipos, ['Lámpara','Característica']);
+    if($('m5Fallas')) renderCK('m5Fallas', c.m5.fallas, 'm5_f');
+    if($('m6Tabla')) renderTable('m6Tabla', c.m6.tabla, ['Elemento','Uso típico']);
+    if($('m6Fallas')) renderCK('m6Fallas', c.m6.fallas, 'm6_f');
+    if($('m7Buses')) renderTable('m7Buses', c.m7.buses, ['Bus','Velocidad','Uso']);
+    if($('m7Sensores')) renderTable('m7Sensores', c.m7.sensores, ['Sensor','Tipo','Mide']);
+    if($('m7Fallas')) renderCK('m7Fallas', c.m7.fallas, 'm7_f');
+    if($('m8Comp')) renderTable('m8Comp', c.m8.comp, ['Componente','Detalle']);
+    if($('m8Fallas')) renderCK('m8Fallas', c.m8.fallas, 'm8_f');
+    if($('m9Arq')) renderTable('m9Arq', c.m9.arq, ['Elemento','Detalle']);
+    if($('m9Fallas')) renderCK('m9Fallas', c.m9.fallas, 'm9_f');
+    if($('m10Comp')) renderTable('m10Comp', c.m10.comp, ['Componente','Detalle']);
+    if($('m10Seg')) renderCK('m10Seg', c.m10.seg, 'm10_s');
+    if($('m10Fallas')) renderCK('m10Fallas', c.m10.fallas, 'm10_f');
+    if($('m11Comp')) renderTable('m11Comp', c.m11.comp, ['Componente','Detalle']);
+    if($('m11Fallas')) renderCK('m11Fallas', c.m11.fallas, 'm11_f');
+    if($('m11Seg')) renderCK('m11Seg', c.m11.seg, 'm11_s');
+    if($('m12Prac')) renderTable('m12Prac', c.m12.prac, ['Caso','Qué hacer']);
+  }
+
+  // ====== CUESTIONARIOS ======
+  function renderQuiz(m){
+    var host = $('quiz-'+m); if(!host) return;
+    var qs = QUIZ[m] || [];
+    host.innerHTML = qs.map(function(q, i){
+      var key = m + '_' + i;
+      var resp = S.quizResp[key];
+      return '<div class="quiz-q">' +
+        '<div><strong>' + (i+1) + '. ' + es(q.q) + '</strong></div>' +
+        '<div class="opts">' + q.o.map(function(o, j){
+          return '<label><input type="radio" name="'+key+'" value="'+j+'"'+(resp===j?' checked':'')+' data-q="'+key+'" data-i="'+j+'">'+es(o)+'</label>';
+        }).join('') + '</div>' +
+        '<div class="quiz-fb" id="fb-'+key+'"></div>' +
+      '</div>';
+    }).join('') + '<div class="row"><button class="btn" data-quizcheck="'+m+'">✔ Corregir cuestionario</button></div>';
+
+    host.querySelectorAll('input[type=radio]').forEach(function(r){
+      r.onchange = function(){ S.quizResp[this.getAttribute('data-q')] = Number(this.value); save(); };
+    });
+    host.querySelectorAll('[data-quizcheck]').forEach(function(b){
+      b.onclick = function(){
+        var mod = this.getAttribute('data-quizcheck');
+        var ok = 0;
+        (QUIZ[mod]||[]).forEach(function(q, i){
+          var key = mod + '_' + i;
+          var resp = S.quizResp[key];
+          var fb = $('fb-' + key);
+          if(resp === q.a){ ok++; if(fb){ fb.textContent = 'Correcto'; fb.className = 'quiz-fb ok'; } }
+          else { if(fb){ fb.textContent = 'Incorrecto. Respuesta correcta: ' + q.o[q.a]; fb.className = 'quiz-fb err'; } }
+        });
+        S.quizDone[mod] = ok + '/' + (QUIZ[mod]||[]).length;
+        save();
+        toast('Cuestionario: ' + S.quizDone[mod]);
+      };
+    });
+  }
+
+  // ====== PRESUPUESTO ======
+  function renderBudget(){
+    var host = $('m13Budget'); if(!host) return;
+    var b = S.budget;
+    var rows = b.items.map(function(it, i){
+      var sub = it.inc ? (num(it.cant)*num(it.precio)) : 0;
+      return '<tr>' +
+        '<td class="inc"><input type="checkbox" data-binc="'+i+'"'+(it.inc?' checked':'')+'></td>' +
+        '<td><input type="text" data-bname="'+i+'" value="'+es(it.nombre)+'" placeholder="Ítem"></td>' +
+        '<td><input type="number" inputmode="decimal" data-bcant="'+i+'" value="'+(it.cant||'')+'" placeholder="Cant."></td>' +
+        '<td><input type="text" data-buni="'+i+'" value="'+es(it.unidad||'')+'" placeholder="u." style="width:56px"></td>' +
+        '<td><input type="number" inputmode="decimal" data-bpre="'+i+'" value="'+(it.precio||'')+'" placeholder="Precio"></td>' +
+        '<td class="num" data-bsub="'+i+'">$' + fmt(sub) + '</td>' +
+        '<td><button class="btn-d" data-bdel="'+i+'">✕</button></td>' +
+      '</tr>';
+    }).join('');
+    host.innerHTML =
+      '<div class="row no-print"><button class="btn" id="bAdd">+ Agregar ítem</button><button class="btn btn-s" id="bSave">💾 Guardar presupuesto</button><button class="btn btn-s" id="bList">📂 Presupuestos guardados</button></div>' +
+      '<table class="pt"><thead><tr><th></th><th>Ítem</th><th>Cant.</th><th>Unidad</th><th>Precio unit.</th><th>Subtotal</th><th></th></tr></thead>' +
+      '<tbody>'+ (rows || '<tr><td colspan="7" class="mu">Sin ítems.</td></tr>') +'</tbody></table>' +
+      '<div class="pt-extra">' +
+        '<h3>Datos del presupuesto</h3>' +
+        '<div class="g2">' +
+          '<label class="f">Cliente / obra<input type="text" data-bmeta="cliente" value="'+es(b.meta.cliente)+'" placeholder="Nombre del cliente u obra"></label>' +
+          '<label class="f">Nombre del presupuesto<input type="text" data-bmeta="nombre" value="'+es(b.meta.nombre)+'" placeholder="Ej: Reparación alternador"></label>' +
+          '<label class="f">Mano de obra (horas) *<input type="number" inputmode="decimal" data-bmeta="moHoras" value="'+es(b.meta.moHoras)+'" placeholder="Ej: 4"></label>' +
+          '<label class="f">Valor hora ($/h) *<input type="number" inputmode="decimal" data-bmeta="mo" value="'+es(b.meta.mo)+'" placeholder="Ej: 1500"></label>' +
+          '<label class="f">Desperdicio (%) *<input type="number" inputmode="decimal" data-bmeta="des" value="'+es(b.meta.des)+'" placeholder="Ej: 5"></label>' +
+          '<label class="f">Flete / traslado ($)<input type="number" inputmode="decimal" data-bmeta="flete" value="'+es(b.meta.flete)+'" placeholder="Ej: 8000"></label>' +
+        '</div>' +
+        '<label style="display:flex;align-items:center;gap:6px;margin-top:8px"><input type="checkbox" data-bmeta="iva"'+(b.meta.iva?' checked':'')+' style="width:auto"> Sumar IVA 21%</label>' +
+      '</div>' +
+      '<div class="pt-tot">' +
+        '<div>Subtotal materiales</div><div class="tot" id="ptSub">$0,00</div>' +
+        '<div>Desperdicio</div><div class="tot" id="ptDes">$0,00</div>' +
+        '<div>Mano de obra</div><div class="tot" id="ptMo">$0,00</div>' +
+        '<div>Flete</div><div class="tot" id="ptFl">$0,00</div>' +
+        '<div>IVA 21%</div><div class="tot" id="ptIva">$0,00</div>' +
+        '<div><strong>TOTAL</strong></div><div class="tot" id="ptTot">$0,00</div>' +
+      '</div>';
+
+    if($('bAdd')) $('bAdd').onclick = function(){ S.budget.items.push({id:uid(), nombre:'', cant:'', unidad:'', precio:'', inc:true}); save(); renderBudget(); calcBudget(); };
+    if($('bSave')) $('bSave').onclick = function(){ saveBudget(); };
+    if($('bList')) $('bList').onclick = function(){ listBudgets(); };
+    host.querySelectorAll('[data-bdel]').forEach(function(b){ b.onclick = function(){ S.budget.items.splice(Number(this.getAttribute('data-bdel')),1); save(); renderBudget(); calcBudget(); }; });
+    host.querySelectorAll('[data-binc]').forEach(function(c){ c.onchange = function(){ S.budget.items[Number(this.getAttribute('data-binc'))].inc = this.checked; save(); calcBudget(); }; });
+    host.querySelectorAll('[data-bname]').forEach(function(i){ i.oninput = function(){ S.budget.items[Number(this.getAttribute('data-bname'))].nombre = this.value; save(); }; });
+    host.querySelectorAll('[data-bcant]').forEach(function(i){ i.oninput = function(){ S.budget.items[Number(this.getAttribute('data-bcant'))].cant = this.value; save(); calcBudget(); }; });
+    host.querySelectorAll('[data-buni]').forEach(function(i){ i.oninput = function(){ S.budget.items[Number(this.getAttribute('data-buni'))].unidad = this.value; save(); }; });
+    host.querySelectorAll('[data-bpre]').forEach(function(i){ i.oninput = function(){ S.budget.items[Number(this.getAttribute('data-bpre'))].precio = this.value; save(); calcBudget(); }; });
+    host.querySelectorAll('[data-bmeta]').forEach(function(el){
+      var key = el.getAttribute('data-bmeta');
+      el.oninput = el.onchange = function(){ if(el.type==='checkbox') S.budget.meta[key] = el.checked; else S.budget.meta[key] = el.value; save(); calcBudget(); };
+    });
+    calcBudget();
+  }
+
+  function calcBudget(){
+    var b = S.budget;
+    var sub = 0;
+    b.items.forEach(function(it){ if(it.inc) sub += num(it.cant)*num(it.precio); });
+    var des = sub * num(b.meta.des) / 100;
+    var mo = num(b.meta.mo) * num(b.meta.moHoras);
+    var flete = num(b.meta.flete);
+    var base = sub + des + mo + flete;
+    var iva = b.meta.iva ? base * 0.21 : 0;
+    var tot = base + iva;
+    var set = function(id, v){ var el=$(id); if(el) el.textContent = '$' + fmt(v); };
+    set('ptSub', sub); set('ptDes', des); set('ptMo', mo); set('ptFl', flete); set('ptIva', iva); set('ptTot', tot);
+    var host = $('m13Budget'); if(!host) return;
+    b.items.forEach(function(it, i){
+      var td = host.querySelector('[data-bsub="'+i+'"]');
+      if(td) td.textContent = '$' + fmt(it.inc ? num(it.cant)*num(it.precio) : 0);
+    });
+    return { sub:sub, des:des, mo:mo, flete:flete, iva:iva, tot:tot };
+  }
+
+  function saveBudget(){
+    var c = calcBudget();
+    var nombre = (S.budget.meta.nombre||'').trim() || 'Presupuesto eléctrico';
+    S.budgets.unshift({ id:uid(), fecha:new Date().toLocaleString('es-AR'), nombre:nombre, cliente:S.budget.meta.cliente||'', total:c.tot, data:JSON.parse(JSON.stringify(S.budget)) });
+    if(S.budgets.length > 30) S.budgets.pop();
+    save();
+    toast('Presupuesto guardado');
+  }
+
+  function listBudgets(){
+    if(!S.budgets.length){ alert('No hay presupuestos guardados.'); return; }
+    var msg = 'Presupuestos guardados:\n\n' + S.budgets.map(function(b, i){ return (i+1)+') '+b.fecha+' — '+b.nombre+' — $'+fmt(b.total); }).join('\n') + '\n\nNúmero para cargar, 0 para cancelar:';
+    var n = prompt(msg, '1');
+    if(!n) return;
+    var idx = parseInt(n,10)-1;
+    if(isNaN(idx) || idx<0 || idx>=S.budgets.length) return;
+    S.budget = JSON.parse(JSON.stringify(S.budgets[idx].data));
+    save(); renderBudget(); toast('Presupuesto cargado');
+  }
+
+  // ====== EXAMEN FINAL ======
+  function shuffle(a){ var r = a.slice(); for(var i=r.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=r[i]; r[i]=r[j]; r[j]=t; } return r; }
+
+  function startExam(){
+    var min = Math.max(1, Math.min(100, parseInt(S.ex.min,10)||70));
+    S.ex.min = min;
+    S.ex.nombre = ($('exNombre').value||'').trim();
+    S.ex.questions = shuffle(BANK).slice(0, 25).map(function(q, i){
+      return { idx:i, m:q.m, q:q.q, o:q.o, a:q.a };
+    });
+    S.ex.resp = {};
+    S.ex.started = true;
+    S.ex.done = false;
+    S.ex.score = 0;
+    S.ex.passed = false;
+    save();
+    renderExam();
+    toast('Examen iniciado');
+  }
+
+  function renderExam(){
+    var host = $('exQuiz'); if(!host) return;
+    var res = $('exResult'); if(res) res.innerHTML = '';
+    var certCard = $('certCard'); if(certCard) certCard.style.display = 'none';
+    var ex = S.ex;
+    if(!ex.started){ host.innerHTML = '<p class="mu">Configurá nombre, puntaje mínimo y tocá “Iniciar examen”.</p>'; if($('exActions')) $('exActions').style.display='none'; return; }
+    host.innerHTML = ex.questions.map(function(q, i){
+      var key = 'ex_' + i;
+      var r = ex.resp[key];
+      return '<div class="quiz-q">' +
+        '<div><strong>' + (i+1) + '. ' + es(q.q) + '</strong></div>' +
+        '<div class="opts">' + q.o.map(function(o, j){
+          return '<label><input type="radio" name="'+key+'" value="'+j+'"'+(r===j?' checked':'')+' data-ex="'+key+'" data-i="'+j+'">'+es(o)+'</label>';
+        }).join('') + '</div>' +
+      '</div>';
+    }).join('');
+    host.querySelectorAll('input[type=radio]').forEach(function(r){
+      r.onchange = function(){ S.ex.resp[this.getAttribute('data-ex')] = Number(this.value); save(); };
+    });
+    if($('exActions')) $('exActions').style.display = 'flex';
+  }
+
+  function submitExam(){
+    var ex = S.ex;
+    if(!ex.started) return;
+    var ok = 0;
+    ex.questions.forEach(function(q, i){
+      var key = 'ex_' + i;
+      if(ex.resp[key] === q.a) ok++;
+    });
+    var pct = Math.round(ok / ex.questions.length * 100);
+    ex.score = pct;
+    ex.passed = pct >= (ex.min || 70);
+    ex.done = true;
+    save();
+    var res = $('exResult');
+    if(res){
+      res.innerHTML = '<div class="cert-box"><h2>' + (ex.passed?'Aprobado':'No aprobado') + '</h2>' +
+        '<div>Alumno: <strong>' + es(ex.nombre || '(sin nombre)') + '</strong></div>' +
+        '<div>Puntaje: <strong>' + pct + '%</strong> (' + ok + '/' + ex.questions.length + ')</div>' +
+        '<div>Mínimo para aprobar: <strong>' + ex.min + '%</strong></div>' +
+        '<div>Fecha: ' + new Date().toLocaleString('es-AR') + '</div></div>';
+    }
+    var certCard = $('certCard'); if(certCard) certCard.style.display = 'block';
+    if($('exActions')) $('exActions').style.display = 'none';
+    toast(ex.passed ? 'Aprobado: ' + pct + '%' : 'No aprobado: ' + pct + '%', ex.passed ? '' : true);
+  }
+
+  function buildCertHtml(){
+    var ex = S.ex;
+    var qs = ex.questions.map(function(q, i){
+      var key = 'ex_' + i;
+      var ok = ex.resp[key] === q.a;
+      return '<tr><td>'+(i+1)+'</td><td>'+es(q.q)+'</td><td>'+(ok?'OK':'Mal')+'</td></tr>';
+    }).join('');
+    return '<h1>Certificado — Electricidad del Automotor</h1>' +
+      '<div>Se certifica que <strong>'+es(ex.nombre||'(sin nombre)')+'</strong> completó el curso con un puntaje de <strong>'+ex.score+'%</strong> el '+new Date().toLocaleString('es-AR')+'.</div>' +
+      '<h2>Detalle del examen</h2>' +
+      '<table><thead><tr><th>#</th><th>Pregunta</th><th>Resultado</th></tr></thead><tbody>'+qs+'</tbody></table>' +
+      '<div class="foot">Electricidad del Automotor — Curso completo · Generado por la app</div>';
+  }
+
+  // ====== PDF ======
+  function printHtml(html){
+    var area = $('printArea'); if(!area) return;
+    area.innerHTML = html;
+    document.body.classList.add('printing');
+    setTimeout(function(){ window.print(); }, 100);
+    setTimeout(function(){ document.body.classList.remove('printing'); area.innerHTML = ''; }, 1500);
+  }
+
+  function buildPresupuestoHtml(){
+    var c = calcBudget();
+    var b = S.budget;
+    var filas = b.items.filter(function(i){ return i.inc; }).map(function(it){
+      var sub = num(it.cant)*num(it.precio);
+      return '<tr><td>'+es(it.nombre)+'</td><td class="num">'+es(it.cant)+'</td><td>'+es(it.unidad||'')+'</td><td class="num">$'+fmt(it.precio)+'</td><td class="num">$'+fmt(sub)+'</td></tr>';
+    }).join('');
+    return '<h1>' + es(b.meta.nombre || 'Presupuesto eléctrico') + '</h1>' +
+      '<div>Cliente / obra: ' + es(b.meta.cliente || '—') + '</div>' +
+      '<div>Fecha: ' + new Date().toLocaleDateString('es-AR') + '</div>' +
+      '<h2>Detalle de materiales</h2>' +
+      '<table><thead><tr><th>Ítem</th><th>Cant.</th><th>Unidad</th><th>Precio unit.</th><th>Subtotal</th></tr></thead><tbody>'+ (filas || '<tr><td colspan="5">Sin ítems</td></tr>') +'</tbody></table>' +
+      '<div class="pt-tot">' +
+        '<div>Subtotal materiales</div><div>$'+fmt(c.sub)+'</div>' +
+        '<div>Desperdicio ('+es(b.meta.des||'0')+'%)</div><div>$'+fmt(c.des)+'</div>' +
+        '<div>Mano de obra ('+es(b.meta.moHoras||'0')+' h × $'+es(b.meta.mo||'0')+')</div><div>$'+fmt(c.mo)+'</div>' +
+        '<div>Flete</div><div>$'+fmt(c.flete)+'</div>' +
+        (b.meta.iva ? '<div>IVA 21%</div><div>$'+fmt(c.iva)+'</div>' : '') +
+        '<div><strong>TOTAL</strong></div><div><strong>$'+fmt(c.tot)+'</strong></div>' +
+      '</div>' +
+      '<div class="foot">Electricidad del Automotor — Curso completo</div>';
+  }
+
+  function buildProyectoHtml(){
+    var parts = ['<h1>Proyecto completo — Electricidad del Automotor</h1><div>Fecha: '+new Date().toLocaleDateString('es-AR')+'</div>'];
+    Object.keys(TAB_LABEL).forEach(function(tab){
+      if(tab === 'ia') return;
+      var sec = document.getElementById('tab-'+tab);
+      if(!sec) return;
+      var checks = Array.from(sec.querySelectorAll('.ci')).map(function(li){ var inp=li.querySelector('input'); var sp=li.querySelector('span'); return '<li>'+(inp&&inp.checked?'[x] ':'[ ] ')+es(sp?sp.textContent:'')+'</li>'; }).join('');
+      var photo = photos[tab] ? '<img src="'+photos[tab]+'" alt="foto">' : '';
+      var ia = iaOut[tab] ? '<h3>Respuesta IA</h3><div style="white-space:pre-wrap">'+es(iaOut[tab])+'</div>' : '';
+      if(!checks && !photo && !ia) return;
+      parts.push('<h2>'+es(TAB_LABEL[tab])+'</h2>' + photo + (checks ? '<ul>'+checks+'</ul>' : '') + ia);
+    });
+    parts.push('<div class="foot">Electricidad del Automotor — Curso completo</div>');
+    return parts.join('');
+  }
+
+  // ====== IA ======
+  function setPhoto(tab, b64){ photos[tab] = b64; }
+  function getPhoto(tab){ return photos[tab] || ''; }
+  function fetchT(url, opts, ms){ var ac=new AbortController(); var t=setTimeout(function(){ ac.abort(); }, ms||60000); return fetch(url, Object.assign({}, opts, {signal:ac.signal})).finally(function(){ clearTimeout(t); }); }
+
+  function iaSend(tab){
+    var key = (S.orKey||'').trim();
+    var promptEl = $(tab+'Prompt');
+    var prompt = promptEl ? promptEl.value.trim() : '';
+    var photo = getPhoto(tab);
+    if(!key){ toast('Pegá tu API Key en el Asistente IA', true); return; }
+    if(!prompt && !photo){ toast('Escribí una descripción o subí una foto', true); return; }
+    var btn = document.querySelector('[data-ia="'+tab+'"]');
+    var st = $(tab+'Status'), out = $(tab+'Output');
+    if(btn) btn.disabled = true;
+    if(st) st.textContent = 'Consultando...';
+    if(out){ out.style.display='none'; out.textContent=''; }
+
+    var sys = 'Sos un instructor de electricidad del automotor en Argentina. Respondé en español rioplatense, claro y estructurado. Usá este formato EXACTO:\nPLANO: <descripción del plano y medidas>\nMATERIALES:\n- nombre | cantidad | unidad\nMEZCLAS:\n- proporción | cantidad\nHERRAMIENTAS:\n- herramienta\nPASOS:\n1. paso\nPRESUPUESTO:\n- nombre | cantidad | unidad | precio unitario\nTOTAL ESTIMADO: $...';
+    var user = photo ? [{type:'text',text:prompt||'Analizá la imagen y devolvé plano, materiales, mezclas, herramientas, pasos y presupuesto.'},{type:'image_url',image_url:{url:photo}}] : prompt;
+    var models = S.orModel === 'auto' ? FREE : [S.orModel];
+
+    (async function(){
+      var ok=false, used='', err='';
+      for(var i=0;i<models.length;i++){
+        var m = models[i];
+        try{
+          if(st) st.textContent = 'Probando '+m+'...';
+          var r = await fetchT('https://openrouter.ai/api/v1/chat/completions', {
+            method:'POST',
+            headers:{'Content-Type':'application/json','Authorization':'Bearer '+key,'HTTP-Referer':'https://electricidad-auto.local','X-Title':'Electricidad del Automotor'},
+            body: JSON.stringify({ model:m, messages:[{role:'system',content:sys},{role:'user',content:user}] })
+          }, 60000);
+          if(!r.ok){ err='HTTP '+r.status; continue; }
+          var d = await r.json();
+          var txt = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+          if(txt){ iaOut[tab]=txt; used=m; ok=true; break; }
+        }catch(e){ err=(e&&e.message)||'Error'; }
+      }
+      if(btn) btn.disabled = false;
+      if(!ok){ if(st) st.textContent='No se pudo ('+err+')'; toast('Error IA', true); return; }
+      if(st) st.textContent = 'OK con '+used;
+      if(out){ out.style.display='block'; out.textContent = iaOut[tab]; }
+      var ap = document.querySelector('[data-iaapply="'+tab+'"]'); if(ap) ap.style.display='inline-flex';
+      var cp = document.querySelector('[data-iacopy="'+tab+'"]'); if(cp) cp.style.display='inline-flex';
+    })();
+  }
+
+  function parseIa(text){
+    var out = { materiales:[], presupuesto:[] };
+    var lines = String(text||'').split(/\r?\n/);
+    var sec='';
+    lines.forEach(function(l){
+      var t=l.trim();
+      if(/^MATERIALES:/i.test(t)){ sec='materiales'; return; }
+      if(/^PRESUPUESTO:/i.test(t)){ sec='presupuesto'; return; }
+      if(/^MEZCLAS:|^HERRAMIENTAS:|^PASOS:|^PLANO:|^TOTAL\s+ESTIMADO:/i.test(t)){ sec=''; return; }
+      if(!t) return;
+      if(sec==='materiales' && /^[-•]/.test(t)){
+        var p=t.replace(/^[-•]\s*/,'').split('|').map(function(x){return x.trim();});
+        out.materiales.push({ nombre:p[0]||'', cant:p[1]||'', unidad:p[2]||'' });
+      } else if(sec==='presupuesto' && /^[-•]/.test(t)){
+        var p2=t.replace(/^[-•]\s*/,'').split('|').map(function(x){return x.trim();});
+        out.presupuesto.push({ nombre:p2[0]||'', cant:p2[1]||'', unidad:p2[2]||'', precio:p2[3]||'' });
+      }
+    });
+    return out;
+  }
+
+  function iaApply(tab){
+    var txt = iaOut[tab] || ''; if(!txt){ toast('No hay respuesta IA', true); return; }
+    var parsed = parseIa(txt);
+    if(parsed.materiales.length){
+      var el = document.getElementById(tab+'Checks');
+      if(!el){
+        // fallback: agregar a checklist del módulo si existe
+        var ckHost = document.querySelector('#tab-'+tab+' .cl');
+        if(ckHost){
+          parsed.materiales.forEach(function(m){
+            var li = document.createElement('li');
+            li.className = 'ci';
+            li.innerHTML = '<input type="checkbox"><span>'+es((m.nombre||'')+(m.cant?' — '+m.cant+' '+(m.unidad||''):''))+'</span>';
+            ckHost.appendChild(li);
+          });
+        }
+      }
+    }
+    if(parsed.presupuesto.length){
+      parsed.presupuesto.forEach(function(it){
+        S.budget.items.push({ id:uid(), nombre:it.nombre, cant:it.cant, unidad:it.unidad, precio:it.precio, inc:true });
+      });
+      save(); renderBudget();
+    }
+    toast('Volcado a la pestaña');
+  }
+
+  // ====== EVENTOS ======
+  function bindPhotos(){
+    Object.keys(TAB_LABEL).forEach(function(tab){
+      var input = $(tab+'Photo'); if(!input) return;
+      var prev = $(tab+'Preview'), clr = $(tab+'ClearPhoto');
+      input.onchange = function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ setPhoto(tab, r.result); if(prev){ prev.src=r.result; prev.style.display='block'; } if(clr) clr.style.display='inline-flex'; }; r.readAsDataURL(f); };
+      if(clr) clr.onclick = function(){ setPhoto(tab,''); input.value=''; if(prev) prev.style.display='none'; clr.style.display='none'; };
+    });
+    // IA general
+    var orPhoto = $('orPhoto'), orPrev = $('orPreview'), orClr = $('orClearPhoto');
+    if(orPhoto){
+      orPhoto.onchange = function(e){ var f=e.target.files&&e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ setPhoto('ia', r.result); if(orPrev){ orPrev.src=r.result; orPrev.style.display='block'; } if(orClr) orClr.style.display='inline-flex'; }; r.readAsDataURL(f); };
+      if(orClr) orClr.onclick = function(){ setPhoto('ia',''); orPhoto.value=''; if(orPrev) orPrev.style.display='none'; orClr.style.display='none'; };
+    }
+  }
+
+  function bindIa(){
+    document.querySelectorAll('[data-ia]').forEach(function(b){ b.onclick = function(){ iaSend(this.getAttribute('data-ia')); }; });
+    document.querySelectorAll('[data-iaapply]').forEach(function(b){ b.onclick = function(){ iaApply(this.getAttribute('data-iaapply')); }; });
+    document.querySelectorAll('[data-iacopy]').forEach(function(b){ b.onclick = function(){ var t=this.getAttribute('data-iacopy'); if(iaOut[t]) copyText(iaOut[t]); }; });
+  }
+
+  function bindExam(){
+    if($('exNombre')) $('exNombre').value = S.ex.nombre || '';
+    if($('exMin')) $('exMin').value = S.ex.min || 70;
+    if($('exNombre')) $('exNombre').oninput = function(){ S.ex.nombre = this.value; save(); };
+    if($('exMin')) $('exMin').oninput = function(){ S.ex.min = Math.max(1, Math.min(100, parseInt(this.value,10)||70)); save(); };
+    if($('exStartBtn')) $('exStartBtn').onclick = startExam;
+    if($('exResetBtn')) $('exResetBtn').onclick = function(){ S.ex = { nombre:S.ex.nombre||'', min:S.ex.min||70, started:false, questions:[], resp:{}, done:false, score:0, passed:false }; save(); renderExam(); toast('Examen reiniciado'); };
+    if($('exSubmitBtn')) $('exSubmitBtn').onclick = submitExam;
+    if($('certPrintBtn')) $('certPrintBtn').onclick = function(){ if(!S.ex.done){ toast('Primero corregí el examen', true); return; } printHtml(buildCertHtml()); };
+    renderExam();
+  }
+
+  // ====== INIT ======
+  function init(){
+    load(); applyTheme();
+    renderContent();
+    ['m0','m1','m2','m3','m4','m5','m6','m7','m8','m9','m10','m11','m12','m13'].forEach(renderQuiz);
+    renderBudget();
+    bindPhotos(); bindIa(); bindExam();
+
+    if($('orKey')) $('orKey').value = S.orKey || '';
+    if($('orModel')) $('orModel').value = S.orModel || 'auto';
+    if($('orKey')) $('orKey').oninput = function(){ S.orKey = this.value.trim(); save(); };
+    if($('orModel')) $('orModel').onchange = function(){ S.orModel = this.value; save(); };
+    if($('orSendBtn')) $('orSendBtn').onclick = function(){ iaSendGeneral(); };
+    if($('orCopyBtn')) $('orCopyBtn').onclick = function(){ if(iaOut['ia']) copyText(iaOut['ia']); };
+
+    $('openMenuBtn').onclick = openD; $('backdrop').onclick = closeD;
+    document.querySelectorAll('.di[data-tab]').forEach(function(b){ b.onclick = function(){ setTab(this.getAttribute('data-tab')); }; });
+    $('themeBtn').onclick = function(){ S.theme = S.theme==='dark'?'light':'dark'; applyTheme(); save(); closeD(); };
+    $('printBudgetBtn').onclick = function(){ printHtml(buildPresupuestoHtml()); closeD(); };
+    $('printProjectBtn').onclick = function(){ printHtml(buildProyectoHtml()); closeD(); };
+    $('printCertBtn').onclick = function(){ if(!S.ex.done){ toast('Primero corregí el examen', true); return; } printHtml(buildCertHtml()); closeD(); };
+    $('resetBtn').onclick = function(){ if(!confirm('¿Reiniciar todos los datos del curso?')) return; try{ localStorage.removeItem(KEY); }catch(e){} S = defState(); location.reload(); };
+
+    setTab(S.tab || 'm0');
+
+    document.addEventListener('visibilitychange', function(){ if(document.visibilityState==='hidden') save(); });
+    window.addEventListener('pagehide', save);
+    document.addEventListener('backbutton', function(e){ if($('drawer').classList.contains('on')){ e.preventDefault(); closeD(); } }, false);
+  }
+
+  function iaSendGeneral(){
+    var key = ($('orKey').value || S.orKey || '').trim();
+    var prompt = $('orPrompt').value.trim();
+    var photo = getPhoto('ia');
+    if(!key) return toast('Pegá tu API Key', true);
+    if(!prompt && !photo) return toast('Escribí una descripción o subí una foto', true);
+    var btn = $('orSendBtn'); btn.disabled = true;
+    $('orStatus').textContent = 'Consultando...'; $('orOutput').style.display='none';
+    var sys = 'Sos un instructor de electricidad del automotor en Argentina. Respondé en español rioplatense claro con: 1) Materiales y medidas, 2) Herramientas, 3) Paso a paso.';
+    var user = photo ? [{type:'text',text:prompt||'Analizá la imagen.'},{type:'image_url',image_url:{url:photo}}] : prompt;
+    var models = S.orModel === 'auto' ? FREE : [S.orModel];
+    (async function(){
+      var ok=false, used='', err='';
+      for(var i=0;i<models.length;i++){
+        var m = models[i];
+        try{
+          $('orStatus').textContent = 'Probando '+m+'...';
+          var r = await fetchT('https://openrouter.ai/api/v1/chat/completions', {
+            method:'POST',
+            headers:{'Content-Type':'application/json','Authorization':'Bearer '+key,'HTTP-Referer':'https://electricidad-auto.local','X-Title':'Electricidad del Automotor'},
+            body: JSON.stringify({ model:m, messages:[{role:'system',content:sys},{role:'user',content:user}] })
+          }, 60000);
+          if(!r.ok){ err='HTTP '+r.status; continue; }
+          var d = await r.json();
+          var txt = d && d.choices && d.choices[0] && d.choices[0].message && d.choices[0].message.content;
+          if(txt){ iaOut['ia']=txt; used=m; ok=true; break; }
+        }catch(e){ err=(e&&e.message)||'Error'; }
+      }
+      btn.disabled = false;
+      if(!ok){ $('orStatus').textContent='No se pudo ('+err+')'; return; }
+      $('orStatus').textContent='OK con '+used;
+      $('orOutput').style.display='block'; $('orOutput').textContent = iaOut['ia'];
+      if($('orCopyBtn')) $('orCopyBtn').style.display='inline-flex';
+    })();
+  }
+
+  document.addEventListener('DOMContentLoaded', init);
+})();
+</script>
+</body>
+</html>

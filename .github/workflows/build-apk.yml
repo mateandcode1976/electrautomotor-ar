@@ -1,0 +1,95 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Add Android platform
+        run: |
+          if [ ! -d android ]; then
+            npx cap add android
+          else
+            echo "android/ ya existe, salteando cap add"
+          fi
+
+      - name: Copy custom icon to mipmap (lite)
+        run: |
+          set -e
+          if [ -f assets/logo.png ]; then
+            for d in android/app/src/main/res/mipmap-*; do
+              if [ -d "$d" ]; then
+                convert assets/logo.png -resize 192x192 "$d/ic_launcher.png" || true
+                convert assets/logo.png -resize 192x192 "$d/ic_launcher_round.png" || true
+              fi
+            done
+          fi
+
+      - name: Sync Capacitor
+        run: npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug
+
+      - name: Prepare keystore
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "$KEYSTORE_B64" | base64 -d > /tmp/release.keystore
+            echo "Keystore listo"
+          else
+            echo "Sin KEYSTORE_BASE64: la APK quedará sin firmar"
+          fi
+
+      - name: Sign APK
+        env:
+          KEYSTORE_B64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_B64" ]; then
+            echo "Sin firma configurada, salteando apksigner";
+            exit 0;
+          fi
+          APK=$(find android/app/build/outputs/apk/debug -name "app-debug.apk" | head -n 1)
+          if [ -z "$APK" ]; then echo "No se encontró app-debug.apk"; exit 1; fi
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -n 1)
+          $BT/apksigner sign --ks /tmp/release.keystore --ks-key-alias "$KEY_ALIAS" --ks-pass "pass:$KEYSTORE_PASSWORD" --key-pass "pass:$KEY_PASSWORD" --out android/app/build/outputs/apk/debug/app-signed.apk "$APK"
+          echo "APK firmada en app-signed.apk"
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-debug
+          path: |
+            android/app/build/outputs/apk/debug/app-signed.apk
+            android/app/build/outputs/apk/debug/app-debug.apk
+          retention-days: 7
