@@ -33,20 +33,34 @@ jobs:
           if [ ! -d android ]; then
             npx cap add android
           else
-            echo "android/ ya existe, salteando cap add"
+            echo "android/ ya existe"
           fi
 
-      - name: Copy custom icon to mipmap (lite)
+      - name: Generate icons from assets/logo.png
         run: |
           set -e
-          if [ -f assets/logo.png ]; then
-            for d in android/app/src/main/res/mipmap-*; do
-              if [ -d "$d" ]; then
-                convert assets/logo.png -resize 192x192 "$d/ic_launcher.png" || true
-                convert assets/logo.png -resize 192x192 "$d/ic_launcher_round.png" || true
-              fi
-            done
-          fi
+          mkdir -p assets
+          LOGO=$(find assets -maxdepth 1 -type f \( -iname "*.png" -o -iname "*.jpg" -o -iname "*.jpeg" \) ! -iname "splash*" ! -iname "icon.png" ! -iname "icon-only.png" ! -iname "logo.png" | head -n 1)
+          if [ -z "$LOGO" ]; then LOGO="assets/logo.png"; fi
+          convert "$LOGO" -resize 1024x1024 -background none -gravity center -extent 1024x1024 /tmp/logo.png
+          cp -f /tmp/logo.png assets/logo.png
+          cp -f /tmp/logo.png assets/icon.png
+          cp -f /tmp/logo.png assets/icon-only.png
+          convert -size 1080x1920 xc:"#0d1117" \( /tmp/logo.png -resize 648x648 \) -gravity center -composite /tmp/splash.png
+          cp -f /tmp/splash.png assets/splash.png
+          npx @capacitor/assets generate --android || true
+
+      - name: Clean duplicates (splash + adaptive icons)
+        run: |
+          set -e
+          for d in android/app/src/main/res/drawable-*; do
+            if [ -d "$d" ]; then rm -f "$d/splash.jpg"; fi
+          done
+          for d in android/app/src/main/res/mipmap-anydpi android/app/src/main/res/mipmap-anydpi-v26; do
+            if [ -d "$d" ]; then rm -f "$d"/ic_launcher.png "$d"/ic_launcher_round.png; fi
+          done
+          echo "Duplicados limpiados"
+          ls -la android/app/src/main/res/mipmap-anydpi-v26 2>/dev/null || true
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -76,8 +90,8 @@ jobs:
           KEY_PASSWORD: ${{ secrets.KEY_PASSWORD || secrets.KEYSTORE_PASSWORD }}
         run: |
           if [ -z "$KEYSTORE_B64" ]; then
-            echo "Sin firma configurada, salteando apksigner";
-            exit 0;
+            echo "Sin firma configurada, salteando apksigner"
+            exit 0
           fi
           APK=$(find android/app/build/outputs/apk/debug -name "app-debug.apk" | head -n 1)
           if [ -z "$APK" ]; then echo "No se encontró app-debug.apk"; exit 1; fi
